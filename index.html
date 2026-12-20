@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+    <!-- HEAD: font e collegamento al CSS -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width". initial-scale="1.0">
+
+        <title>Francesca Ferraro - Portfolio</title>
+
+        <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <!-- LIGHTBOX: foto ingrandita -->
+    <div id="lightbox" class="lightbox hidden"><img alt=""></div>
+
+    <!-- TOAST: messaggio temporaneo -->
+    <div id="toast" class="toast hidden"></div>
+
+    <body>
+        <!-- DECORAZIONI DI SFONDO -->
+        <div class="bg-deco-layer" aria-hidden="true">
+            <svg class="deco deco-1 deco-float" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 0 L19 13 L32 16 L19 19 L16 32 L13 19 L0 16 L13 13 Z"/>
+            </svg>
+            <svg class="deco deco-2 deco-float-delay" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M22 4a12 12 0 1 0 0 24 9.5 9.5 0 1 1 0-24z"/>
+            </svg>
+        </div> 
+
+        <!-- HEADER: logo e menù di navigazione -->
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="#home" class="logo">
+                    <span class="logo-badge font-pixel">FF</span>
+                    <span class="font-display">FRANCESCA PORTFOLIO</span>
+                </a>
+
+                <nav class="main-nav">
+                    <a href="#home" class="nav-link">01. HOMEPAGE</a>
+                    <a href="#chi-sono" class="nav-link">02. CHI SONO</a>
+                    <a href="#progetti" class="nav-link">03. PROGETTI</a>
+                    <a href="#contatti" class="nav-link">04. CONTATTI</a>
+                </nav>
+            </div>
+        </header>
+
+
+        <!-- MARQUEE: scritta scorrevole -->
+        <div class="marquee-wrap">
+            <div class="marquee-track">
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+                <span>✦ GRAPHIC DESIGN</span>
+                <span>✦ 2D/3D ART</span>
+                <span>✦ MOTION DESIGN</span>
+                <span>✦ DIGITAL ILLUSTRATION</span>
+            </div>
+        </div>
+        
+        <!-- MAIN: Javascript e pagine -->
+        <main id="app-view" class="container">
+        </main>
+
+        
+        <!-- FOOTER: barra di stato con orologio -->
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <span>// 2026 // MILANO, IT</span>
+                <span id="os-clock" class="font-pixel">00:00:00</span>
+            </div>
+        </footer>
+
+        <!-- SCRIPT -->
+        <script src="script.js"></script>
+
+    </body>
+</html>
