@@ -1318,6 +1318,7 @@ button:focus-visible {
     .deck,
     .about-text {
         min-width: 0;
+        max-width: 100%;
     }
 }
 
