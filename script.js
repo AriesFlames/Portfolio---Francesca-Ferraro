@@ -44,6 +44,7 @@ const TOOLS = [
 ];
 
 const EMAIL = 'francescaferraro.3103@gmail.com';
+const FORM_ENDPOINT = 'https://formspree.io/f/https://formspree.io/f/mqpbyyov';
 
 const CONTACTS = [
   { label: 'EMAIL',      value: EMAIL,                                                      href: `mailto:${EMAIL}` },
@@ -324,7 +325,7 @@ function renderHome() {
               <div class="os-window deck-panel is-visible is-focused" data-panel="mood">
                 <div class="os-titlebar"><span>✦ MOOD_DECK.CARDS</span></div>
                 <div class="deck-body">
-                  <button type="button" class="mood-card mood-card-peach"+ data-group="print">
+                  <button type="button" class="mood-card mood-card-peach" data-group="print">
                     <div class="mood-card-head"><span>✦ Grafica &amp; Editoria</span><span class="mood-tag font-pixel">01 · PRINT</span></div>
                     <p>Editorial design, brand identity, packaging e materiali di comunicazione per la stampa e il digitale.</p>
                   </button>
@@ -382,7 +383,7 @@ function renderChiSono() {
           <div class="about-photo">
             <div class="polaroid">
               <span class="tape-strip"></span>
-              <img src="Immagini/Ritratto.jpg" alt="Ritratto di Francesca Ferraro" class="polaroid-img">
+              <img src="immagini/ritratto.jpg" alt="Ritratto di Francesca Ferraro" class="polaroid-img">
               <p>Francesca Ferraro</p>
             </div>
           </div>
@@ -564,18 +565,78 @@ function renderContatti() {
           </div>
 
           <form id="contact-form" class="contact-form">
-            <label class="field"><span>Nome</span>
-              <input type="text" name="name" class="os-input" required>
-            </label>
-            <label class="field"><span>Email</span>
-              <input type="email" name="email" class="os-input" required>
-            </label>
-            <label class="field"><span>Messaggio</span>
-              <textarea name="message" rows="5" class="os-input" required></textarea>
-            </label>
-            <button type="submit" class="os-btn btn-gold">INVIA</button>
-          </form>
+  <label class="field"><span>Nome</span>
+    <input type="text" name="name" class="os-input" required>
+  </label>
+  <label class="field"><span>Email</span>
+    <input type="email" name="email" class="os-input" required>
+  </label>
+  <label class="field"><span>Messaggio</span>
+    <textarea name="message" rows="5" class="os-input" required></textarea>
+  </label>
 
+  <!-- Campo trappola per i bot: le persone non lo vedono -->
+  <div class="honeypot" aria-hidden="true">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+  </div>
+
+  <p class="form-note">I tuoi dati vengono usati solo per risponderti. <a href="#privacy">Informativa privacy</a></p>
+  <button type="submit" class="os-btn btn-gold">INVIA</button>
+</form>
+
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderPrivacy() {
+  return `
+    <div class="page-enter">
+      <section class="os-window">
+        <div class="os-titlebar">
+          <span>INFORMATIVA PRIVACY</span>
+          <div class="os-ctrl-group">
+            <a href="#home" class="os-close-btn" title="Chiudi">×</a>
+          </div>
+        </div>
+
+        <div class="window-body legal-text">
+          <h3>Titolare del trattamento</h3>
+          <p>Il titolare è Francesca Ferraro. Puoi contattarmi a ${EMAIL}.</p>
+
+          <h3>Quali dati tratto</h3>
+          <ul>
+            <li>Dati che mi invii tu: nome, indirizzo email e testo del messaggio, quando usi il modulo nella pagina Contatti.</li>
+            <li>Dati di navigazione: il fornitore di hosting (GitHub Pages) può registrare dati tecnici come l'indirizzo IP e la data della visita, per far funzionare il sito e proteggerlo.</li>
+          </ul>
+
+          <h3>Perché li uso</h3>
+          <p>Uso nome, email e messaggio solo per risponderti e, se nasce una collaborazione, per gestirla: il trattamento si basa sulla tua richiesta di contatto. I dati tecnici servono al funzionamento e alla sicurezza del sito.</p>
+
+          <h3>Dati obbligatori</h3>
+          <p>Nome, email e messaggio sono obbligatori nel modulo: senza non posso risponderti. Non sei obbligato a usare il modulo, puoi anche scrivermi direttamente per email.</p>
+
+          <h3>Chi riceve i dati</h3>
+          <ul>
+            <li>Formspree, il servizio che riceve i messaggi del modulo e me li inoltra per email.</li>
+            <li>Il fornitore di hosting indicato sopra.</li>
+            <li>YouTube (Google), per i video incorporati: uso la modalità a privacy avanzata, ma quando avvii un video Google può raccogliere dati secondo la propria informativa.</li>
+            <li>Google Fonts, per il caricamento dei caratteri tipografici del sito.</li>
+          </ul>
+          <p>Alcuni di questi fornitori possono avere sede fuori dallo Spazio Economico Europeo, ad esempio negli Stati Uniti. Il trasferimento dei dati avviene sulla base della decisione di adeguatezza della Commissione Europea (EU-U.S. Data Privacy Framework, per le aziende certificate come Google e GitHub) o tramite Clausole Contrattuali Standard (SCC) approvate dalla Commissione Europea, come indicato nelle rispettive informative privacy.</p>
+
+          <h3>Cookie</h3>
+          <p>Il sito non usa cookie di profilazione né strumenti di analisi delle visite. I video YouTube possono impostare cookie quando li avvii.</p>
+
+          <h3>Per quanto tempo li conservo</h3>
+          <p>Conservo i messaggi per il tempo necessario a risponderti e, in ogni caso, non oltre 30 giorni dall'ultimo contatto. Copie dei messaggi possono restare nel servizio di gestione del modulo per il periodo previsto dal piano che uso. I log tecnici sono conservati dal fornitore di hosting secondo le sue regole.</p>
+
+          <h3>I tuoi diritti</h3>
+          <p>Puoi chiedermi in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso, opporti al trattamento o riceverli in un formato leggibile. Scrivi a ${EMAIL}. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+
+          <h3>Aggiornamenti</h3>
+          <p>Ultimo aggiornamento: 21 dicembre 2026. Se cambio qualcosa di importante, aggiorno questa pagina.</p>
         </div>
       </section>
     </div>
@@ -672,17 +733,34 @@ function bindContactEvents() {
     btn.addEventListener('click', () => copyText(btn.dataset.copy, 'Copiato negli appunti!'));
   });
 
-  // Form
+    // Form
   const form = document.getElementById('contact-form');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();                  // evita che il browser ricarichi la pagina
-    const data = new FormData(form);
-    const subject = `Messaggio dal portfolio - ${data.get('name')}`;
-    const body = `${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-    window.location.href =
-      `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    showToast('Si apre il tuo programma di posta...');
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;               // evita doppi invii
+    button.textContent = 'INVIO...';
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.reset();
+        showToast('Messaggio inviato! Ti risponderò presto.');
+      } else {
+        showToast('Qualcosa è andato storto. Riprova o scrivimi via email.');
+      }
+    } catch (error) {
+      showToast('Errore di connessione. Riprova più tardi.');
+    } finally {
+      button.disabled = false;            // succede sempre, in ogni caso
+      button.textContent = 'INVIA';
+    }
   });
 }
 
@@ -716,13 +794,35 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ==========================================================
+// MENU MOBILE
+// ==========================================================
+const menuBtn = document.getElementById('menu-btn');
+const mainNav = document.getElementById('main-nav');
+
+function setMenu(open) {
+  mainNav.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+}
+
+menuBtn.addEventListener('click', () => {
+  setMenu(!mainNav.classList.contains('is-open'));   // apre se chiuso, chiude se aperto
+});
+
+// Un clic su qualunque link dell'header (logo compreso) chiude il menu
+document.querySelector('.site-header').addEventListener('click', (e) => {
+  if (e.target.closest('a')) setMenu(false);
+});
+
+// ==========================================================
 // 4. ROUTER (sceglie la vista in base all'URL)
 // ==========================================================
 const PAGES = {
   'home': renderHome,
   'chi-sono': renderChiSono,
   'progetti': renderProgetti,
-  'contatti': renderContatti
+  'contatti': renderContatti,
+  'privacy': renderPrivacy
 };
 
 function getRoute() {
