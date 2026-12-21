@@ -597,11 +597,13 @@ button:focus-visible {
 
 .hero-title {
     margin: 0;
-    font-size: clamp(3rem, 8vw, 4.5rem);  
+    font-size: clamp(2.1rem, 10vw, 4.5rem);  
     font-weight: 800;
     line-height: 0.95;
     text-shadow: 4px 4px 0 var(--peach);
+    overflow-wrap: break-word;
 }
+
 
 .hero-intro {
     max-width: 36rem;
@@ -1304,19 +1306,26 @@ button:focus-visible {
 .form-note a { color: var(--coral-dark); }
 
 /* RESPONSIVE */
+/* RESPONSIVE */
 @media (max-width: 900px) {
-    .home-grid    { 
-        grid-template-columns: 1fr; 
-    }
-    .about-grid   { 
-        grid-template-columns: 1fr; 
-    }
+    .home-grid,
+    .about-grid,
     .contact-grid { 
         grid-template-columns: 1fr; 
+    }
+
+    .hero-text,
+    .deck,
+    .about-text {
+        min-width: 0;
     }
 }
 
 @media (max-width: 700px) {
+    .window-body {
+        padding: 16px;
+    }
+
     .menu-btn { 
         display: flex; 
     }
@@ -1342,8 +1351,4 @@ button:focus-visible {
         padding: 10px;
         text-align: center;
     }
-}
-
-.contact-grid { 
-    grid-template-columns: 1fr; 
 }
