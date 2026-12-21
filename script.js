@@ -44,7 +44,7 @@ const TOOLS = [
 ];
 
 const EMAIL = 'francescaferraro.3103@gmail.com';
-const FORM_ENDPOINT = 'https://formspree.io/f/https://formspree.io/f/mqpbyyov';
+const FORM_ENDPOINT = 'https://formspree.io/f/mqpbyyov';
 
 const CONTACTS = [
   { label: 'EMAIL',      value: EMAIL,                                                      href: `mailto:${EMAIL}` },
